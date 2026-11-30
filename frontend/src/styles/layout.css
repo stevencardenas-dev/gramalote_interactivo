@@ -61,7 +61,6 @@
 
 .brand .brand__logo--top {
   display: none;
-  width: auto;
 }
 
 .site-header--over:not(.is-solid) .brand__logo--top {
