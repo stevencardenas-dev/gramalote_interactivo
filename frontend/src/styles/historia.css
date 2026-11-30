@@ -1410,22 +1410,32 @@
   position: absolute;
   z-index: 3;
   display: grid;
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   place-items: center;
   transform: translate(-50%, -50%);
   border: 0;
   border-radius: 50%;
-  background: var(--c-white);
-  box-shadow: 0 3px 10px rgba(20, 40, 20, 0.22);
-  transition: transform 0.2s ease, background-color 0.2s ease;
+  background: none;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.hmap__pin-icon {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 2px 4px rgba(20, 40, 20, 0.28));
+  pointer-events: none;
 }
 
 .hmap__pin::before {
   content: '';
   position: absolute;
-  inset: -4px;
-  border: 2px solid currentColor;
+  inset: -5px;
+  border: 3px solid currentColor;
   border-radius: 50%;
   opacity: 0;
   transition: opacity 0.3s ease, transform 0.3s ease;
@@ -1443,43 +1453,28 @@
   color: var(--c-navy);
 }
 
+/* Punto con el color de la zona bajo el icono (las convenciones de la leyenda). */
 .hmap__pin-dot {
   position: absolute;
-  inset: 4px;
+  bottom: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  transform: translateX(-50%);
+  border: 2px solid var(--c-white);
   border-radius: 50%;
   background: currentColor;
-  opacity: 0.16;
-}
-
-.hmap__pin-label {
-  position: relative;
-  color: currentColor;
-  font-size: 0.72rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
 }
 
 .hmap__pin:hover,
 .hmap__pin.is-active {
-  transform: translate(-50%, -50%) scale(1.16);
-  background: var(--c-white);
-}
-
-.hmap__pin.is-active {
-  background: currentColor;
-}
-
-.hmap__pin.is-active .hmap__pin-label {
-  color: var(--c-white);
+  z-index: 4;
+  transform: translate(-50%, -50%) scale(1.18);
 }
 
 .hmap__pin.is-active::before {
-  opacity: 0.55;
+  opacity: 0.7;
   animation: hmap-pulse 1.8s ease-out infinite;
-}
-
-.hmap__pin.is-active .hmap__pin-dot {
-  opacity: 0;
 }
 
 @keyframes hmap-pulse {
@@ -3042,12 +3037,8 @@
   }
 
   .hmap__pin {
-    width: 26px;
-    height: 26px;
-  }
-
-  .hmap__pin-label {
-    font-size: 0.66rem;
+    width: 34px;
+    height: 34px;
   }
 
   /* En el móvil la leyenda se vuelve una franja bajo el mapa: superpuesta

@@ -79,6 +79,7 @@ function serialize(row, images = []) {
     address: row.address ?? null,
     sources: row.sources ?? null,
     mapsUrl: row.maps_url ?? null,
+    mapIcon: row.map_icon ?? null,
     coords: Number.isFinite(Number(row.latitude)) ? [Number(row.longitude), Number(row.latitude)] : null,
     coordsApprox: Boolean(row.coords_approx),
     showOnMap: Boolean(row.show_on_map),

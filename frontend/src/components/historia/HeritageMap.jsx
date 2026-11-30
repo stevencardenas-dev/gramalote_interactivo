@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef } from 'react'
 import { LngLatBounds, Map as MapLibreMap, Marker, NavigationControl } from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
 import { buildMapStyle } from '../../lib/mapStyle.js'
+import { mapIconUrl, resolveMapIcon } from '../../data/mapIcons.js'
 
 // Mapa de los patrimonios sobre las mismas teselas de Protomaps que el mapa de
 // Explorar. Cada patrimonio va en su coordenada real (data/historia.js) y las
@@ -17,8 +18,9 @@ const ZONE_MAP = {
 }
 
 const ZONE_RADIUS_M = 230
-// Separación mínima (px) entre los centros de dos pines numerados.
-const PIN_GAP = 34
+// Tamaño (px) del icono de cada pin y separación mínima entre dos pines.
+const PIN_ICON = 40
+const PIN_GAP = 42
 
 const mapZoneOf = (item) => item.mapZone ?? item.zone
 
@@ -83,8 +85,18 @@ function pinElement(item, interactive, onClick) {
   button.setAttribute('aria-label', `${item.n}. ${item.name}`)
   button.setAttribute('aria-pressed', 'false')
   button.tabIndex = interactive ? 0 : -1
-  button.innerHTML = '<span class="hmap__pin-dot"></span><span class="hmap__pin-label"></span>'
-  button.querySelector('.hmap__pin-label').textContent = item.n
+  // El mismo icono ilustrado que el patrimonio tiene en el mapa de Explorar.
+  const icon = document.createElement('img')
+  icon.className = 'hmap__pin-icon'
+  icon.src = mapIconUrl(
+    resolveMapIcon({ mapIcon: item.mapIcon, slug: item.dbSlug ?? item.slug, type: null, group: 'patrimonio' }),
+  )
+  icon.width = PIN_ICON
+  icon.height = PIN_ICON
+  icon.alt = ''
+  const dot = document.createElement('span')
+  dot.className = 'hmap__pin-dot'
+  button.append(icon, dot)
   button.addEventListener('click', (event) => {
     event.stopPropagation()
     onClick(item)
@@ -113,8 +125,10 @@ export default function HeritageMap({
     onSelectRef.current = onSelect
   })
 
-  const located = useMemo(() => items.filter((item) => Array.isArray(item.coords)), [items])
-  const unlocated = items.filter((item) => !Array.isArray(item.coords))
+  // Los patrimonios sin zona asignada no se tienen en cuenta en el mapa.
+  const zoned = useMemo(() => items.filter((item) => item.hasZone !== false), [items])
+  const located = useMemo(() => zoned.filter((item) => Array.isArray(item.coords)), [zoned])
+  const unlocated = zoned.filter((item) => !Array.isArray(item.coords))
   const counts = useMemo(() => {
     const result = { caldereros: 0, 'gramalote-viejo': 0, 'nuevo-gramalote': 0 }
     located.forEach((item) => {

@@ -33,6 +33,9 @@ function fromRemote(remote, base, index) {
     address: remote.address ?? null,
     sources: remote.sources ?? null,
     mapsUrl: remote.mapsUrl ?? base?.mapsUrl ?? null,
+    mapIcon: remote.mapIcon ?? null,
+    // Sin zona asignada no se dibuja en el mapa de patrimonios.
+    hasZone: Boolean(remote.zone ?? base?.zone),
     coords: remote.coords ?? base?.coords,
     coordsApprox: remote.coordsApprox,
     mapZone: undefined,
