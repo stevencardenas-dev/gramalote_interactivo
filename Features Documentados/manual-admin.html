@@ -2,101 +2,540 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
-<title>Manual de Usuario · Administración (funciones exclusivas)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Manual de usuario · Administración · Turismo Gramalote</title>
 <link rel="stylesheet" href="_estilo-manuales.css" />
+<style>
+  .capitulo { break-inside: auto !important; }
+  .capitulo h2, h3 { break-after: avoid; }
+  figure { margin: 14px 0 18px; break-inside: avoid; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #d5dde5; border-radius: 10px; }
+  figure img[src$="-movil.png"] { max-width: 320px; margin-inline: auto; }
+  figcaption { margin-top: 5px; color: #5b6b7c; font-size: 9pt; }
+  .indice li { margin-bottom: 3px; }
+  .pendiente { color: #8a4c00; }
+  @media screen {
+    figure img { max-width: 100%; }
+  }
+</style>
 </head>
 <body>
-<div class="hoja">
-
+<main class="hoja">
   <header class="portada">
     <span class="sello">Turismo Gramalote</span>
-    <h1>Manual de Usuario<br />Administración</h1>
-    <p>Lo que solo puede hacer un administrador: gestionar cuentas y configurar el correo. Todo lo demás del panel (lugares, páginas, publicar, borrar) también lo hace un editor y se explica en el manual del editor.</p>
+    <h1>Manual de usuario<br />Administración</h1>
+    <p>Guía de las funciones exclusivas del rol Administrador. Las funciones compartidas con el Editor se explican en el manual del editor.</p>
+    <p><strong>Fecha:</strong> 18 de diciembre de 2026<br />
+    <strong>Autor/equipo:</strong> <span class="pendiente">[PENDIENTE: nombre del autor o equipo]</span></p>
   </header>
 
-  <section>
-    <h2 class="azul">1. Qué es exclusivo del administrador</h2>
-    <p>El administrador tiene todos los permisos del panel. Este manual cubre únicamente lo que el editor <strong>no</strong> puede hacer:</p>
-    <table>
-      <tr><th>Función</th><th>Administrador</th><th>Editor</th></tr>
-      <tr><td>Ver la lista de usuarios (por privacidad)</td><td>Sí</td><td>No</td></tr>
-      <tr><td>Crear usuarios</td><td>Sí</td><td>No</td></tr>
-      <tr><td>Cambiar rol, desactivar o eliminar otras cuentas</td><td>Sí (con las reglas del apartado 3)</td><td>No</td></tr>
-      <tr><td>Cambiar el correo de otra cuenta</td><td>Sí (cuentas más nuevas que la suya)</td><td>No</td></tr>
-      <tr><td>Enviar a otra cuenta un enlace para crear contraseña</td><td>Sí</td><td>No</td></tr>
-      <tr><td>Configurar el correo del sitio (Correo)</td><td>Sí</td><td>No; la opción ni aparece</td></tr>
-      <tr><td>Eliminar su propia cuenta</td><td>Sí, si queda otro administrador</td><td>No</td></tr>
-    </table>
-    <p>Cada persona, sea cual sea su rol, puede cambiar su propio correo y su propia contraseña desde su página de cuenta.</p>
-  </section>
-
-  <section>
-    <h2 class="verde">2. Usuarios</h2>
-    <p>Se abre desde <strong>Usuarios</strong> en la barra del panel (el editor ve en su lugar <strong>Mi cuenta</strong>, sin lista).</p>
-    <ul>
-      <li><strong>+ Agregar usuario</strong>: se escribe nombre, correo y rol, y la persona recibe por correo un enlace para definir su contraseña. El enlace <strong>nunca se muestra en el panel</strong>: solo viaja por correo.</li>
-      <li><strong>Rol</strong>: administrador o editor; se puede cambiar después (no el propio).</li>
-      <li><strong>Enviar enlace por correo</strong>: manda a la cuenta un enlace nuevo para crear una contraseña. Necesita el correo configurado.</li>
-      <li><strong>Cambiar correo</strong>: edita el correo de una cuenta más nueva que la tuya. Sus sesiones se cierran y se avisa al correo anterior.</li>
-      <li><strong>Desactivar / Reactivar</strong>: la cuenta deja de poder entrar sin borrarse ni perder su historial.</li>
-      <li><strong>Eliminar</strong>: da de baja la cuenta (ver reglas abajo).</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2 class="morado">3. Quién puede eliminar a quién</h2>
-    <p>La antigüedad cuenta: «más nueva» significa creada después.</p>
-    <ul>
-      <li>Un administrador elimina <strong>solo cuentas más nuevas que la suya</strong>.</li>
-      <li>Para quitar una cuenta <strong>más antigua</strong>, esa persona tiene que eliminarse a sí misma (<strong>Mi cuenta → Eliminar mi cuenta</strong>).</li>
-      <li>Siempre debe quedar <strong>al menos un administrador activo</strong>; el último no puede eliminarse ni desactivarse.</li>
-      <li>La baja conserva el historial de cambios y libera el correo para otra cuenta.</li>
-    </ul>
-    <div class="caja aviso">
-      <strong>No se puede deshacer</strong>
-      <p>Una cuenta eliminada no se recupera desde el panel. Si solo quieres que deje de entrar por un tiempo, usa <strong>Desactivar</strong>.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2 class="coral">4. Contraseñas y recuperación</h2>
-    <ul>
-      <li>La contraseña solo se recupera <strong>por correo</strong>: <strong>¿Olvidaste tu contraseña?</strong> en /acceder envía un enlace de un solo uso que vence en 1 hora. No existe otra vía.</li>
-      <li>Si el correo del sitio no está configurado, la recuperación no está disponible y /acceder lo avisa. Configúralo en <strong>Correo</strong>.</li>
-      <li>Al iniciar sesión y al crear o cambiar una contraseña, el <strong>icono de ojo</strong> del campo la muestra u oculta para revisar lo escrito.</li>
-      <li>Cambiar el correo propio pide la contraseña actual.</li>
-    </ul>
-  </section>
-
-  <section>
-    <h2 class="morado">5. Correo</h2>
-    <p>Es la cuenta que envía los correos del sitio: restablecer contraseñas, invitaciones, confirmación de calificaciones y avisos de sugerencias. Solo la ve el administrador.</p>
-    <h3>Cuenta de envío</h3>
-    <ol class="pasos">
-      <li>Activa <strong>Enviar correos desde esta cuenta</strong>.</li>
-      <li>Escribe el correo remitente y el nombre que verá quien lo recibe.</li>
-      <li>Pega la <strong>contraseña de aplicación</strong> de Gmail (16 letras). No es la contraseña normal de la cuenta y no se vuelve a mostrar.</li>
-      <li>Guarda y envía una <strong>prueba</strong> a tu propio correo.</li>
+  <section class="capitulo">
+    <h2 class="azul">Tabla de contenido</h2>
+    <ol class="indice">
+      <li><a href="#capitulo-1">Introducción y alcance</a></li>
+      <li><a href="#capitulo-2">Descripción general del sistema</a></li>
+      <li><a href="#capitulo-3">Requisitos y acceso</a></li>
+      <li><a href="#capitulo-4">Primeros pasos e interfaz</a></li>
+      <li><a href="#capitulo-5">Gestión de usuarios</a></li>
+      <li><a href="#capitulo-6">Mi cuenta</a></li>
+      <li><a href="#capitulo-7">Configuración de correo</a></li>
+      <li><a href="#capitulo-8">Flujos de trabajo administrativos</a></li>
+      <li><a href="#capitulo-9">Notificaciones y registro de envíos</a></li>
+      <li><a href="#capitulo-10">Seguridad y buenas prácticas</a></li>
+      <li><a href="#capitulo-11">Solución de problemas</a></li>
+      <li><a href="#capitulo-12">Preguntas frecuentes</a></li>
+      <li><a href="#capitulo-13">Glosario</a></li>
+      <li><a href="#capitulo-14">Atajos y consejos de productividad</a></li>
     </ol>
-    <p>«Servidor SMTP» sirve para otro proveedor distinto de Gmail; «Avisos y enlaces» define los correos del equipo y la dirección base que llevan los enlaces. Abajo quedan los últimos envíos, con su error si fallaron.</p>
-    <div class="caja tip">
-      <strong>Calificaciones con confirmación</strong>
-      <p>Con la confirmación activada, quien califica recibe un enlace y el voto cuenta solo al abrirlo (vence en 48 horas). Sin correo configurado, los votos cuentan de inmediato.</p>
-    </div>
   </section>
 
-  <section>
-    <h2 class="coral">6. Problemas frecuentes</h2>
+  <section class="capitulo" id="capitulo-1">
+    <h2 class="azul">1. Introducción y alcance</h2>
+    <h3>1.1. Propósito</h3>
+    <p>Este manual explica las funciones exclusivas del rol <strong>Administrador</strong> en el panel de Turismo Gramalote: administrar cuentas y configurar el correo que envía el sitio.</p>
+    <h3>1.2. Público objetivo</h3>
+    <p>Está dirigido a las personas que tienen una cuenta con rol <strong>Administrador</strong>.</p>
+    <h3>1.3. Alcance</h3>
+    <p>El administrador también puede usar las funciones disponibles para el editor. Este documento se concentra en las funciones que el editor no puede usar. Para administrar lugares, páginas y otros contenidos compartidos, consulte <strong>manual-editor.html</strong>.</p>
+    <h3>1.4. Convenciones</h3>
+    <ul>
+      <li>Los nombres de botones, campos y opciones del panel aparecen en <strong>negrita</strong>.</li>
+      <li>Los procedimientos usan pasos numerados. Cada paso indica el resultado esperado cuando corresponde.</li>
+      <li>Las capturas se tomaron en perfiles de escritorio (1366 × 768) y móvil (390 × 844). En formularios largos, la imagen encuadra el módulo completo para que no quede cortado. Los datos identificables se han difuminado.</li>
+    </ul>
+  </section>
+
+  <section class="capitulo" id="capitulo-2">
+    <h2 class="verde">2. Descripción general del sistema</h2>
+    <h3>2.1. ¿Qué es Turismo Gramalote?</h3>
+    <p>Turismo Gramalote es un sitio web con un panel de administración. Desde el panel, el personal autorizado gestiona contenido y cuentas, y configura los mensajes de correo del sitio.</p>
+    <h3>2.2. Cómo funciona el panel</h3>
+    <p>El panel se usa desde un navegador. Al guardar cambios, la información se envía al servidor para procesarla. Las invitaciones, recuperaciones de contraseña, confirmaciones de calificaciones y avisos dependen del servicio de correo configurado.</p>
+    <h3>2.3. Mapa de módulos</h3>
     <table>
-      <tr><th>Síntoma</th><th>Qué hacer</th></tr>
-      <tr><td>No puedo eliminar a alguien</td><td>Es una cuenta más antigua que la tuya (debe eliminarse ella misma) o es el último administrador.</td></tr>
-      <tr><td>Alguien no recibe el enlace de contraseña</td><td>Revisa su spam y, en Correo, los últimos envíos. Con el correo sin configurar no sale ningún enlace.</td></tr>
-      <tr><td>El correo de prueba no llega</td><td>Revisa la contraseña de aplicación y que la cuenta esté activa.</td></tr>
-      <tr><td>Un editor no ve Usuarios ni Correo</td><td>Es lo esperado: ve solo <strong>Mi cuenta</strong>.</td></tr>
+      <thead><tr><th>Módulo</th><th>Para qué sirve</th><th>Disponible para</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Usuarios</strong></td><td>Crear cuentas, asignar roles y administrar algunas cuentas existentes.</td><td>Administrador</td></tr>
+        <tr><td><strong>Mi cuenta</strong></td><td>Cambiar el nombre, correo y contraseña propios.</td><td>Administrador y editor</td></tr>
+        <tr><td><strong>Correo</strong></td><td>Configurar los correos del sitio, enviar pruebas y revisar el registro.</td><td>Administrador</td></tr>
+        <tr><td>Contenido del sitio</td><td>Administrar lugares, páginas y otros contenidos.</td><td>Administrador y editor; se explica en el manual del editor.</td></tr>
+      </tbody>
+    </table>
+    <h3>2.4. Roles y permisos</h3>
+    <table>
+      <thead><tr><th>Función</th><th>Administrador</th><th>Editor</th></tr></thead>
+      <tbody>
+        <tr><td>Administrar contenido del sitio</td><td>Sí</td><td>Sí</td></tr>
+        <tr><td>Ver y administrar la lista de usuarios</td><td>Sí</td><td>No</td></tr>
+        <tr><td>Crear cuentas y asignar roles</td><td>Sí</td><td>No</td></tr>
+        <tr><td>Configurar <strong>Correo</strong></td><td>Sí</td><td>No</td></tr>
+        <tr><td>Cambiar los datos de la cuenta propia</td><td>Sí</td><td>Sí</td></tr>
+        <tr><td>Eliminar la cuenta propia</td><td>Sí, con restricciones</td><td>No</td></tr>
+      </tbody>
     </table>
   </section>
 
-  <p class="pie">Turismo Gramalote · Manual de administración · Noviembre de 2026</p>
-</div>
+  <section class="capitulo" id="capitulo-3">
+    <h2 class="morado">3. Requisitos y acceso</h2>
+    <h3>3.1. Requisitos básicos</h3>
+    <p>El panel es una aplicación web; no requiere instalar un programa de administración en el equipo. Se necesita acceso al sitio y una cuenta activa.</p>
+    <h3>3.2. Iniciar sesión</h3>
+    <ol class="pasos">
+      <li>Abra la dirección del sitio y vaya a <strong>Acceder</strong>. <strong>Resultado:</strong> aparece el formulario de acceso.</li>
+      <li>Escriba su dirección en <strong>Correo electrónico</strong>.</li>
+      <li>Escriba su contraseña en <strong>Contraseña</strong>.</li>
+      <li>Seleccione <strong>Ingresar</strong>. <strong>Resultado:</strong> se abre el panel si los datos son correctos y la cuenta está activa.</li>
+    </ol>
+    <figure>
+      <img src="capturas-admin/admin-acceso-escritorio.png" alt="Pantalla Acceder en escritorio, con los campos de correo electrónico y contraseña vacíos." />
+      <figcaption>Acceder en escritorio.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas-admin/admin-acceso-movil.png" alt="Pantalla Acceder adaptada a móvil." />
+      <figcaption>Acceder en móvil.</figcaption>
+    </figure>
+    <p>Si aparece <strong>Correo o contraseña incorrectos</strong>, revise los datos ingresados. Después de varios intentos fallidos, el acceso puede bloquearse temporalmente; espere 15 minutos o use <strong>¿Olvidaste tu contraseña?</strong>.</p>
+    <h3>3.3. Invitaciones y contraseña inicial</h3>
+    <p>Las cuentas no se crean mediante un formulario público. Un administrador crea la cuenta desde <strong>Usuarios</strong> y envía una invitación. El enlace permite crear una contraseña, vence en 72 horas y no se muestra en el panel.</p>
+    <h3>3.4. Recuperar la contraseña</h3>
+    <ol class="pasos">
+      <li>En <strong>Acceder</strong>, seleccione <strong>¿Olvidaste tu contraseña?</strong>.</li>
+      <li>Escriba el correo asociado a la cuenta.</li>
+      <li>Revise la bandeja de entrada y la carpeta de correo no deseado.</li>
+      <li>Abra el enlace recibido y siga las instrucciones para establecer una contraseña nueva. <strong>Resultado:</strong> la contraseña queda actualizada.</li>
+    </ol>
+    <p>El enlace es de un solo uso y vence en una hora. La recuperación no está disponible si el correo saliente del sitio no está configurado. Si la página indica que el enlace está incompleto, vuelva al mensaje y abra el enlace que contiene.</p>
+  </section>
+
+  <section class="capitulo" id="capitulo-4">
+    <h2 class="coral">4. Primeros pasos e interfaz</h2>
+    <h3>4.1. Recorrido de la primera sesión</h3>
+    <ol class="pasos">
+      <li>Inicie sesión en <strong>Acceder</strong>. <strong>Resultado:</strong> se abre el inicio del panel.</li>
+      <li>Use <strong>Busca una ficha, usuario…</strong> para escribir al menos dos caracteres y ver coincidencias agrupadas.</li>
+      <li>Seleccione una coincidencia para abrirla. También puede usar <strong>Buscar</strong> para abrir la búsqueda de lugares.</li>
+      <li>Identifique <strong>Usuarios</strong> y <strong>Correo</strong>, disponibles para el administrador.</li>
+      <li>Seleccione <strong>Ver sitio ↗</strong> para abrir el sitio público.</li>
+      <li>Seleccione <strong>Salir</strong> para cerrar la sesión.</li>
+    </ol>
+    <figure>
+      <img src="capturas-admin/admin-inicio-escritorio.png" alt="Inicio del panel de administración en escritorio; el saludo del usuario está difuminado." />
+      <figcaption>Inicio del panel en escritorio.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas-admin/admin-inicio-movil.png" alt="Inicio del panel de administración en móvil." />
+      <figcaption>Inicio del panel en móvil.</figcaption>
+    </figure>
+    <h3>4.2. Elementos de la interfaz</h3>
+    <table>
+      <thead><tr><th>Elemento</th><th>Descripción</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Inicio</strong></td><td>Regresa a la página principal del panel.</td></tr>
+        <tr><td><strong>Lugares</strong></td><td>Abre la gestión de contenido turístico, compartida con el Editor.</td></tr>
+        <tr><td><strong>Páginas</strong></td><td>Abre la gestión de páginas, compartida con el Editor.</td></tr>
+        <tr><td><strong>Usuarios</strong></td><td>Abre la gestión de cuentas.</td></tr>
+        <tr><td><strong>Correo</strong></td><td>Abre los ajustes de correo del sitio.</td></tr>
+        <tr><td><strong>Busca una ficha, usuario…</strong></td><td>Muestra coincidencias al escribir al menos dos caracteres.</td></tr>
+        <tr><td><strong>Buscar</strong></td><td>Ejecuta la búsqueda de lugares con el texto ingresado.</td></tr>
+        <tr><td><strong>Imágenes</strong></td><td>Muestra el espacio utilizado respecto a la cuota disponible.</td></tr>
+        <tr><td><strong>Ver sitio ↗</strong></td><td>Abre el sitio público.</td></tr>
+        <tr><td><strong>Salir</strong></td><td>Cierra la sesión.</td></tr>
+      </tbody>
+    </table>
+    <p>En pantallas estrechas, la navegación se agrupa bajo <strong>Menú</strong>. Selecciónelo para abrirla y <strong>Cerrar</strong> para plegarla.</p>
+    <figure>
+      <img src="capturas-admin/admin-menu-movil.png" alt="Menú del panel abierto en móvil." />
+      <figcaption>Menú del panel en móvil.</figcaption>
+    </figure>
+  </section>
+
+  <section class="capitulo" id="capitulo-5">
+    <h2 class="azul">5. Gestión de usuarios</h2>
+    <h3>5.1. Para qué sirve y cómo llegar</h3>
+    <p>Use <strong>Usuarios</strong> para crear cuentas, asignar roles y administrar algunas cuentas existentes. Solo un administrador puede entrar a esta sección. La ruta es <code>/admin/usuarios</code>.</p>
+    <figure>
+      <img src="capturas-admin/admin-usuarios-lista-escritorio.png" alt="Lista de usuarios en escritorio; nombres y correos están difuminados." />
+      <figcaption>Lista de cuentas y acciones disponibles en escritorio.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas-admin/admin-usuarios-lista-movil.png" alt="Lista de usuarios en móvil; nombres y correos están difuminados." />
+      <figcaption>Lista de cuentas en móvil.</figcaption>
+    </figure>
+    <h3>5.2. Elementos y reglas</h3>
+    <table>
+      <thead><tr><th>Elemento</th><th>Descripción</th><th>Obligatorio y validación</th></tr></thead>
+      <tbody>
+        <tr><td><strong>+ Agregar usuario</strong></td><td>Abre el formulario de creación; cambia a <strong>Cerrar</strong>.</td><td>No aplica.</td></tr>
+        <tr><td><strong>Nombre</strong></td><td>Nombre de la persona invitada.</td><td>Sí; máximo 160 caracteres.</td></tr>
+        <tr><td><strong>Correo</strong></td><td>Dirección para la cuenta y la invitación.</td><td>Sí; formato válido y no debe estar en uso.</td></tr>
+        <tr><td><strong>Rol</strong></td><td>Permisos que recibe la cuenta.</td><td><strong>Editor</strong> o <strong>Administrador</strong>; por defecto Editor.</td></tr>
+        <tr><td><strong>Crear e invitar</strong></td><td>Crea la cuenta e intenta enviar la invitación.</td><td>El correo debe estar configurado para que llegue la invitación.</td></tr>
+        <tr><td><strong>Rol de [nombre]</strong></td><td>Cambia el rol de una cuenta que puede administrar.</td><td>Editor o Administrador; no puede cambiar su propio rol.</td></tr>
+        <tr><td><strong>Cambiar correo</strong></td><td>Abre el cambio de correo de una cuenta permitida.</td><td>Solo para cuentas más nuevas que la propia.</td></tr>
+        <tr><td><strong>Correo nuevo</strong></td><td>Dirección que se asignará a la cuenta.</td><td>Sí; debe ser válida y no estar en uso.</td></tr>
+        <tr><td><strong>Guardar</strong> / <strong>Cancelar</strong></td><td>Guarda o descarta el cambio de correo.</td><td>Guardar cierra las sesiones de la cuenta modificada.</td></tr>
+        <tr><td><strong>Desactivar</strong> / <strong>Reactivar</strong></td><td>Impide o permite que la cuenta acceda al panel.</td><td>No se puede desactivar la cuenta propia ni al último administrador activo.</td></tr>
+        <tr><td><strong>Borrar</strong></td><td>Elimina una cuenta permitida después de confirmar.</td><td>No se puede deshacer desde el panel.</td></tr>
+        <tr><td><strong>← Anterior</strong> / <strong>Siguiente →</strong></td><td>Recorre las páginas de la lista.</td><td>Se muestran cuando la lista requiere paginación.</td></tr>
+      </tbody>
+    </table>
+    <p>La lista muestra nombre, correo, último ingreso y estado. Las cuentas activas aparecen antes que las desactivadas; en cada grupo se ordenan por nombre. Las cuentas anteriores a la tuya son de solo lectura.</p>
+    <figure>
+      <img src="capturas-admin/admin-usuarios-agregar-escritorio.png" alt="Formulario de creación de cuenta en escritorio; la lista de cuentas está difuminada." />
+      <figcaption>Formulario para agregar una cuenta.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas-admin/admin-usuarios-agregar-movil.png" alt="Formulario de creación de cuenta en móvil." />
+      <figcaption>Formulario para agregar una cuenta en móvil.</figcaption>
+    </figure>
+    <h3>5.3. Crear una cuenta e invitar a la persona</h3>
+    <ol class="pasos">
+      <li>En <strong>Usuarios</strong>, seleccione <strong>+ Agregar usuario</strong>.</li>
+      <li>Escriba el nombre en <strong>Nombre</strong>.</li>
+      <li>Escriba el correo en <strong>Correo</strong>.</li>
+      <li>Seleccione <strong>Editor</strong> o <strong>Administrador</strong> en <strong>Rol</strong>.</li>
+      <li>Seleccione <strong>Crear e invitar</strong>. <strong>Resultado:</strong> se crea la cuenta y el sistema intenta enviar la invitación.</li>
+    </ol>
+    <p>Si el panel informa que la cuenta se creó, pero el correo no salió, la cuenta ya existe. La persona puede usar <strong>¿Olvidaste tu contraseña?</strong> cuando el correo del sitio esté configurado.</p>
+    <div class="caja aviso">
+      <strong>Reenvío de invitaciones</strong>
+      <p>La pantalla revisada no muestra un botón para reenviar una invitación vencida. El sistema tiene una operación para enviar enlaces, pero su ubicación visible no se confirmó.</p>
+    </div>
+    <h3>5.4. Cambiar el rol</h3>
+    <ol class="pasos">
+      <li>Busque la cuenta en la lista.</li>
+      <li>Abra el selector de rol y elija <strong>Editor</strong> o <strong>Administrador</strong>. <strong>Resultado:</strong> el cambio se guarda y la sesión de esa cuenta se cierra.</li>
+    </ol>
+    <p>No puede cambiar su propio rol. Tampoco puede quitar el rol de administrador a la última cuenta activa con ese rol.</p>
+    <h3>5.5. Cambiar el correo de otra cuenta</h3>
+    <ol class="pasos">
+      <li>En una cuenta más nueva que la tuya, seleccione <strong>Cambiar correo</strong>.</li>
+      <li>Escriba la dirección en <strong>Correo nuevo</strong>.</li>
+      <li>Seleccione <strong>Guardar</strong>. <strong>Resultado:</strong> se actualiza el correo, se cierran las sesiones de esa cuenta y se notifica el cambio al correo anterior.</li>
+    </ol>
+    <p>Para descartar el cambio, seleccione <strong>Cancelar</strong>.</p>
+    <h3>5.6. Desactivar, reactivar o borrar una cuenta</h3>
+    <ol class="pasos">
+      <li>Busque la cuenta que desea administrar.</li>
+      <li>Seleccione <strong>Desactivar</strong> o <strong>Reactivar</strong>. <strong>Resultado:</strong> cambia el estado de acceso sin eliminar el historial.</li>
+      <li>Para borrar una cuenta más nueva, seleccione <strong>Borrar</strong> y confirme en el diálogo.</li>
+    </ol>
+    <p>Una cuenta anterior a la tuya debe eliminarse a sí misma desde <strong>Borrar mi cuenta</strong>. Siempre debe quedar al menos un administrador activo. La eliminación conserva el historial de cambios y no se puede deshacer desde el panel.</p>
+  </section>
+
+  <section class="capitulo" id="capitulo-6">
+    <h2 class="verde">6. Mi cuenta</h2>
+    <h3>6.1. Para qué sirve y cómo llegar</h3>
+    <p><strong>Datos de la cuenta</strong> permite cambiar el nombre, correo y contraseña propios. En la página <strong>Usuarios</strong>, desplácese hasta esa sección. Un editor llega desde <strong>Mi cuenta</strong>.</p>
+    <figure>
+      <img src="capturas-admin/admin-mi-cuenta-escritorio.png" alt="Datos de la cuenta con los desplegables Nombre, Correo y Contraseña abiertos. Los datos personales están difuminados." />
+      <figcaption>Datos de la cuenta en escritorio. Los valores identificables están difuminados.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas-admin/admin-mi-cuenta-movil.png" alt="Datos de la cuenta adaptados a móvil." />
+      <figcaption>Datos de la cuenta en móvil.</figcaption>
+    </figure>
+    <h3>6.2. Campos y reglas</h3>
+    <table>
+      <thead><tr><th>Elemento</th><th>Descripción</th><th>Obligatorio y validación</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Nombre</strong></td><td>Desplegable para modificar el nombre visible.</td><td>Selecciónelo para abrir los campos.</td></tr>
+        <tr><td><strong>Nombre visible</strong></td><td>Nombre que aparece en el panel y el historial.</td><td>Sí; máximo 160 caracteres.</td></tr>
+        <tr><td><strong>Guardar nombre</strong></td><td>Guarda el nombre nuevo.</td><td>El nombre no puede quedar vacío.</td></tr>
+        <tr><td><strong>Correo</strong></td><td>Desplegable para cambiar el correo de inicio de sesión.</td><td>Selecciónelo para abrir los campos.</td></tr>
+        <tr><td><strong>Correo nuevo</strong></td><td>Nueva dirección de acceso.</td><td>Sí; debe ser válida y no estar asignada a otra cuenta.</td></tr>
+        <tr><td><strong>Tu contraseña actual</strong></td><td>Confirma la identidad al cambiar el correo propio.</td><td>Sí; debe coincidir con la contraseña actual.</td></tr>
+        <tr><td><strong>Guardar correo</strong></td><td>Guarda la dirección nueva.</td><td>Desde entonces, use el correo nuevo para iniciar sesión.</td></tr>
+        <tr><td><strong>Contraseña</strong></td><td>Desplegable para cambiar la contraseña.</td><td>Selecciónelo para abrir los campos.</td></tr>
+        <tr><td><strong>Contraseña actual</strong></td><td>Confirma la identidad.</td><td>Sí; debe coincidir con la contraseña actual.</td></tr>
+        <tr><td><strong>Nueva contraseña</strong></td><td>Contraseña que usará desde ahora.</td><td>Sí; mínimo 8 caracteres.</td></tr>
+        <tr><td><strong>Guardar contraseña</strong></td><td>Guarda la nueva contraseña.</td><td>Debe cumplir la longitud mínima.</td></tr>
+        <tr><td><strong>Borrar mi cuenta</strong></td><td>Elimina la cuenta propia.</td><td>Solo para administradores; debe quedar otro administrador activo.</td></tr>
+      </tbody>
+    </table>
+    <p>Los campos de contraseña incluyen un control para mostrar u ocultar lo escrito.</p>
+    <h3>6.3. Cambiar el nombre</h3>
+    <ol class="pasos"><li>Abra <strong>Nombre</strong>.</li><li>Escriba el nombre en <strong>Nombre visible</strong>.</li><li>Seleccione <strong>Guardar nombre</strong>. <strong>Resultado:</strong> el panel confirma que se actualizó.</li></ol>
+    <h3>6.4. Cambiar el correo propio</h3>
+    <ol class="pasos"><li>Abra <strong>Correo</strong>.</li><li>Escriba la dirección en <strong>Correo nuevo</strong>.</li><li>Escriba la contraseña en <strong>Tu contraseña actual</strong>.</li><li>Seleccione <strong>Guardar correo</strong>. <strong>Resultado:</strong> el correo queda actualizado; úselo en el próximo inicio de sesión.</li></ol>
+    <h3>6.5. Cambiar la contraseña</h3>
+    <ol class="pasos"><li>Abra <strong>Contraseña</strong>.</li><li>Escriba la contraseña vigente en <strong>Contraseña actual</strong>.</li><li>Escriba una nueva de al menos 8 caracteres en <strong>Nueva contraseña</strong>.</li><li>Seleccione <strong>Guardar contraseña</strong>. <strong>Resultado:</strong> el panel confirma la actualización.</li></ol>
+    <h3>6.6. Eliminar la cuenta propia</h3>
+    <ol class="pasos"><li>Seleccione <strong>Borrar mi cuenta</strong>.</li><li>Lea la advertencia y elija cancelar o confirmar. <strong>Resultado:</strong> si confirma, se elimina la cuenta y el panel vuelve a <strong>Acceder</strong>.</li></ol>
+    <p>La acción no se puede deshacer. No puede eliminar su cuenta si eso deja al sistema sin un administrador activo.</p>
+    <figure>
+      <img src="capturas-admin/admin-borrar-cuenta-confirmar-escritorio.png" alt="Diálogo que confirma la eliminación de la cuenta propia." />
+      <figcaption>Confirmación antes de eliminar la cuenta, escritorio.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas-admin/admin-borrar-cuenta-confirmar-movil.png" alt="Diálogo de confirmación de eliminación en móvil." />
+      <figcaption>Confirmación antes de eliminar la cuenta, móvil.</figcaption>
+    </figure>
+  </section>
+
+  <section class="capitulo" id="capitulo-7">
+    <h2 class="morado">7. Configuración de correo</h2>
+    <h3>7.1. Para qué sirve y cómo llegar</h3>
+    <p><strong>Correo</strong> configura la cuenta que envía invitaciones, enlaces de recuperación, confirmaciones de calificaciones y avisos de sugerencias. Ábrala desde la navegación del panel o la tarjeta de <strong>Inicio</strong>.</p>
+    <h3>7.2. Campos y opciones</h3>
+    <table>
+      <thead><tr><th>Elemento</th><th>Descripción</th><th>Regla</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Correo remitente</strong></td><td>Dirección desde la que se envían los mensajes.</td><td>Debe ser válida para enviar correo.</td></tr>
+        <tr><td><strong>Nombre que verá quien recibe</strong></td><td>Nombre mostrado como remitente.</td><td>Máximo 120 caracteres.</td></tr>
+        <tr><td><strong>Contraseña de aplicación</strong></td><td>Credencial SMTP; no es la contraseña normal de Gmail.</td><td>No vuelve a mostrarse después de guardarla. En Gmail, use la credencial de 16 letras.</td></tr>
+        <tr><td><strong>Responder a (opcional)</strong></td><td>Dirección que recibirá las respuestas.</td><td>Si se ingresa, debe ser válida.</td></tr>
+        <tr><td><strong>Servidor</strong></td><td>Dirección del servidor SMTP.</td><td>Gmail usa <code>smtp.gmail.com</code>.</td></tr>
+        <tr><td><strong>Puerto</strong></td><td>Puerto de conexión.</td><td><strong>465 (SSL)</strong> o <strong>587 (STARTTLS)</strong>.</td></tr>
+        <tr><td><strong>Usuario SMTP</strong></td><td>Usuario para autenticarse con el servidor.</td><td>En Gmail, coincide con el correo remitente.</td></tr>
+        <tr><td><strong>Correos del equipo</strong></td><td>Destinatarios de avisos de sugerencias nuevas.</td><td>Direcciones separadas por coma; cada una debe ser válida.</td></tr>
+        <tr><td><strong>Dirección del sitio</strong></td><td>Dirección base de los enlaces en los correos.</td><td>Debe empezar con <code>http://</code> o <code>https://</code>.</td></tr>
+        <tr><td><strong>Pedir confirmación por correo antes de contar una calificación</strong></td><td>Exige abrir el enlace para que cuente el voto.</td><td>Activada por defecto; el enlace vence en 48 horas.</td></tr>
+      </tbody>
+    </table>
+    <p>El botón superior muestra <strong>Sin cambios</strong>, <strong>Guardar cambios</strong> o <strong>Guardando…</strong>, según el estado del formulario.</p>
+    <figure>
+      <img src="capturas-admin/admin-correo-cuenta-gmail-escritorio.png" alt="Configuración de remitente Gmail y servidor SMTP en escritorio; valores sensibles están difuminados." />
+      <figcaption>Cuenta de envío, ayuda de Gmail y servidor SMTP en escritorio.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas-admin/admin-correo-cuenta-gmail-movil.png" alt="Configuración del correo y ayuda de Gmail en móvil; valores sensibles están difuminados." />
+      <figcaption>Cuenta de envío y servidor SMTP en móvil.</figcaption>
+    </figure>
+    <h3>7.3. Configurar Gmail</h3>
+    <ol class="pasos">
+      <li>En <strong>Correo remitente</strong>, escriba la dirección Gmail que enviará los mensajes.</li>
+      <li>En <strong>Nombre que verá quien recibe</strong>, escriba el nombre remitente.</li>
+      <li>En la cuenta de Google, active <strong>Verificación en dos pasos</strong>.</li>
+      <li>Abra <strong>Contraseñas de aplicaciones</strong>, escriba «Gramalote» y seleccione <strong>Crear</strong>.</li>
+      <li>Copie la contraseña generada en <strong>Contraseña de aplicación</strong>. En Gmail tiene 16 letras; se puede pegar con o sin espacios.</li>
+      <li>Compruebe que <strong>Servidor</strong> sea <code>smtp.gmail.com</code>, que <strong>Puerto</strong> sea <strong>465 (SSL)</strong> y que <strong>Usuario SMTP</strong> coincida con el correo remitente.</li>
+      <li>Si desea recibir respuestas en otra dirección, escríbala en <strong>Responder a (opcional)</strong>.</li>
+      <li>Seleccione <strong>Guardar cambios</strong>. <strong>Resultado:</strong> el panel informa si la configuración está lista para enviar.</li>
+    </ol>
+    <h3>7.4. Configurar otro proveedor SMTP</h3>
+    <ol class="pasos"><li>Escriba el remitente y la credencial que proporciona el servicio.</li><li>Complete <strong>Servidor</strong>, <strong>Puerto</strong> y <strong>Usuario SMTP</strong> según las indicaciones del proveedor.</li><li>Complete, si corresponde, <strong>Responder a (opcional)</strong>, <strong>Correos del equipo</strong> y <strong>Dirección del sitio</strong>.</li><li>Seleccione <strong>Guardar cambios</strong>. <strong>Resultado:</strong> el panel guarda los datos o indica cuáles faltan.</li></ol>
+    <h3>7.5. Avisos y confirmaciones</h3>
+    <ol class="pasos"><li>En <strong>Correos del equipo</strong>, escriba los destinatarios separados por comas.</li><li>En <strong>Dirección del sitio</strong>, escriba la dirección base para los enlaces.</li><li>En <strong>Calificaciones</strong>, active o desactive la confirmación por correo.</li><li>Seleccione <strong>Guardar cambios</strong>. <strong>Resultado:</strong> se aplican los valores seleccionados.</li></ol>
+    <p>Con la confirmación activada, la persona debe abrir el enlace en 48 horas para que su voto cuente. Si el correo saliente no está configurado, las calificaciones cuentan de inmediato.</p>
+    <figure>
+      <img src="capturas-admin/admin-correo-avisos-calificaciones-escritorio.png" alt="Secciones Avisos y enlaces y Calificaciones abiertas en escritorio; direcciones sensibles están difuminadas." />
+      <figcaption>Avisos internos y confirmación de calificaciones en escritorio.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas-admin/admin-correo-avisos-calificaciones-movil.png" alt="Secciones Avisos y enlaces y Calificaciones en móvil." />
+      <figcaption>Avisos internos y confirmación de calificaciones en móvil.</figcaption>
+    </figure>
+    <h3>7.6. Enviar una prueba</h3>
+    <ol class="pasos"><li>En <strong>Enviar prueba</strong>, deje el destinatario vacío para usar el correo de su cuenta o escriba otro destinatario válido.</li><li>Seleccione <strong>Enviar prueba</strong>. <strong>Resultado:</strong> el panel confirma el envío o presenta un error.</li></ol>
+    <p>La prueba usa los datos actuales del formulario aunque no estén guardados. Si falta el remitente o la contraseña de aplicación, no se puede enviar. Los intentos aparecen en <strong>Últimos envíos</strong>.</p>
+    <h3>7.7. Mensajes de configuración</h3>
+    <table>
+      <thead><tr><th>Mensaje</th><th>Significado y acción</th></tr></thead>
+      <tbody>
+        <tr><td><strong>El sitio ya envía correos</strong></td><td>Hay remitente, usuario, contraseña y servidor. Envíe una prueba para comprobar la conexión.</td></tr>
+        <tr><td><strong>Faltan datos para enviar correos</strong></td><td>Complete remitente, usuario, contraseña o servidor SMTP.</td></tr>
+        <tr><td><strong>La contraseña guardada no se puede leer (cambió la llave del servidor). Escríbela de nuevo.</strong></td><td>Vuelva a escribir la contraseña de aplicación y guarde los cambios.</td></tr>
+        <tr><td><strong>La prueba falló</strong></td><td>Revise el detalle del error, los datos SMTP y vuelva a probar.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="capitulo" id="capitulo-8">
+    <h2 class="coral">8. Flujos de trabajo administrativos</h2>
+    <h3>8.1. Preparar el correo antes de invitar a una persona</h3>
+    <ol class="pasos"><li>Abra <strong>Correo</strong> y configure el proveedor.</li><li>Guarde los cambios.</li><li>Envíe una prueba y confirme que llega.</li><li>Abra <strong>Usuarios</strong> y seleccione <strong>+ Agregar usuario</strong>.</li><li>Escriba nombre y correo, elija el rol y seleccione <strong>Crear e invitar</strong>. <strong>Resultado:</strong> se crea la cuenta y se envía la invitación si el correo está disponible.</li></ol>
+    <p>El enlace de invitación vence en 72 horas. La pantalla revisada no muestra una acción de reenvío de invitación vencida.</p>
+    <h3>8.2. Habilitar la recuperación de contraseña</h3>
+    <ol class="pasos"><li>En <strong>Correo</strong>, configure remitente, servidor, usuario y contraseña de aplicación.</li><li>Guarde y envíe una prueba.</li><li>La persona que perdió acceso selecciona <strong>¿Olvidaste tu contraseña?</strong> en <strong>Acceder</strong>.</li><li>La persona escribe su correo y abre el enlace recibido. <strong>Resultado:</strong> puede establecer una contraseña nueva; el enlace vence en una hora.</li></ol>
+    <h3>8.3. Recibir avisos de sugerencias</h3>
+    <ol class="pasos"><li>En <strong>Correos del equipo</strong>, escriba los destinatarios separados por coma.</li><li>Compruebe <strong>Dirección del sitio</strong>.</li><li>Guarde los cambios y envíe una prueba. <strong>Resultado:</strong> los avisos se envían a las direcciones configuradas.</li></ol>
+    <h3>8.4. Elegir cómo se cuentan las calificaciones</h3>
+    <ol class="pasos"><li>En <strong>Correo</strong>, abra <strong>Calificaciones</strong>.</li><li>Active la confirmación si quiere exigir que la persona abra el enlace.</li><li>Desactívela si quiere que las calificaciones cuenten de inmediato.</li><li>Guarde los cambios. <strong>Resultado:</strong> se aplica la modalidad elegida.</li></ol>
+    <p>Sin correo saliente activo, las calificaciones cuentan de inmediato.</p>
+  </section>
+
+  <section class="capitulo" id="capitulo-9">
+    <h2 class="azul">9. Notificaciones y registro de envíos</h2>
+    <h3>9.1. Consultar los últimos envíos</h3>
+    <p><strong>Últimos envíos</strong> muestra los mensajes recientes registrados por el sistema. La pantalla presenta hasta 40 registros, de cinco en cinco.</p>
+    <table>
+      <thead><tr><th>Columna</th><th>Qué muestra</th></tr></thead>
+      <tbody><tr><td><strong>Fecha</strong></td><td>Día y hora del intento.</td></tr><tr><td><strong>Tipo</strong></td><td>Categoría del mensaje.</td></tr><tr><td><strong>Para</strong></td><td>Destinatario o destinatarios.</td></tr><tr><td><strong>Estado</strong></td><td><strong>Enviado</strong> o <strong>Falló</strong>.</td></tr></tbody>
+    </table>
+    <p>Use <strong>← Anterior</strong> y <strong>Siguiente →</strong> para recorrer páginas. Al pasar el puntero sobre una fila, el panel puede mostrar el asunto o el error asociado.</p>
+    <figure>
+      <img src="capturas-admin/admin-correo-envios-prueba-escritorio.png" alt="Registro Últimos envíos y formulario Enviar prueba en escritorio; correos destinatarios están difuminados." />
+      <figcaption>Registro de envíos y formulario de prueba en escritorio.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas-admin/admin-correo-envios-prueba-movil.png" alt="Registro Últimos envíos y formulario Enviar prueba en móvil." />
+      <figcaption>Registro de envíos y formulario de prueba en móvil.</figcaption>
+    </figure>
+    <h3>9.2. Tipos de correo del registro</h3>
+    <table>
+      <thead><tr><th>Tipo</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prueba</strong></td><td>Comprueba la configuración de correo.</td></tr>
+        <tr><td><strong>Restablecer contraseña</strong></td><td>Enlace solicitado desde <strong>¿Olvidaste tu contraseña?</strong>.</td></tr>
+        <tr><td><strong>Enlace de contraseña</strong></td><td>Enlace de contraseña iniciado desde una acción administrativa.</td></tr>
+        <tr><td><strong>Invitación al panel</strong></td><td>Invitación para una cuenta recién creada.</td></tr>
+        <tr><td><strong>Aviso: contraseña cambiada</strong></td><td>Notificación de cambio de contraseña.</td></tr>
+        <tr><td><strong>Aviso: correo cambiado (anterior)</strong> / <strong>Aviso: correo cambiado (nuevo)</strong></td><td>Avisos enviados a las direcciones anterior y nueva tras un cambio administrativo.</td></tr>
+        <tr><td><strong>Confirmar calificación</strong></td><td>Enlace para confirmar una calificación.</td></tr>
+        <tr><td><strong>Aviso de sugerencia</strong></td><td>Aviso interno de una sugerencia nueva.</td></tr>
+        <tr><td><strong>Gracias por sugerir</strong></td><td>Mensaje de agradecimiento por una sugerencia.</td></tr>
+        <tr><td><strong>Confirma tu correo (sugerencias)</strong></td><td>Confirmación del correo asociado a una sugerencia.</td></tr>
+      </tbody>
+    </table>
+    <p>El registro permite revisar si un envío fue exitoso. No sirve para redactar mensajes ni descargar reportes.</p>
+  </section>
+
+  <section class="capitulo" id="capitulo-10">
+    <h2 class="morado">10. Seguridad y buenas prácticas</h2>
+    <ul>
+      <li>Usa una cuenta propia y no compartas tu contraseña.</li>
+      <li>Asigna el rol <strong>Administrador</strong> solo a quienes necesiten gestionar cuentas y correo.</li>
+      <li>Usa contraseñas de al menos 8 caracteres al cambiar la contraseña desde <strong>Mi cuenta</strong>.</li>
+      <li>Comprueba destinatarios antes de enviar una prueba o configurar los avisos internos.</li>
+      <li>No uses la contraseña normal de Gmail en <strong>Contraseña de aplicación</strong> ni la compartas.</li>
+      <li>Después de modificar SMTP, envía una prueba y revisa <strong>Últimos envíos</strong>.</li>
+      <li>Antes de borrar una cuenta, confirma que la persona ya no necesita acceso. La eliminación no se puede deshacer desde el panel.</li>
+      <li>Mantén al menos una cuenta de administrador activa.</li>
+    </ul>
+  </section>
+
+  <section class="capitulo" id="capitulo-11">
+    <h2 class="coral">11. Solución de problemas</h2>
+    <table>
+      <thead><tr><th>Síntoma o mensaje</th><th>Causa posible</th><th>Qué hacer</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Correo o contraseña incorrectos</strong></td><td>Los datos no coinciden o la cuenta no está activa.</td><td>Compruebe los datos o use <strong>¿Olvidaste tu contraseña?</strong>.</td></tr>
+        <tr><td>El acceso se bloquea después de varios intentos.</td><td>Se alcanzó el límite de intentos fallidos.</td><td>Espere 15 minutos o inicie la recuperación por correo.</td></tr>
+        <tr><td>No aparecen <strong>Usuarios</strong> o <strong>Correo</strong>.</td><td>La cuenta es Editor.</td><td>Es lo esperado: el Editor solo ve <strong>Mi cuenta</strong> y no configura el correo.</td></tr>
+        <tr><td>No se puede cambiar rol o estado de una cuenta.</td><td>La cuenta es anterior, es la propia o la acción dejaría al sistema sin administrador activo.</td><td>Revise la antigüedad y mantenga un administrador activo.</td></tr>
+        <tr><td>La invitación no llega.</td><td>El correo no está configurado o falló el envío.</td><td>Revise <strong>Correo</strong>, <strong>Últimos envíos</strong> y la carpeta de correo no deseado.</td></tr>
+        <tr><td>La invitación venció.</td><td>El enlace vence en 72 horas.</td><td>La pantalla revisada no presenta un control de reenvío. Consulte con quien administra el panel.</td></tr>
+        <tr><td><strong>La recuperación por correo no está disponible por ahora. Intenta más tarde.</strong></td><td>El correo saliente no está configurado.</td><td>Configure <strong>Correo</strong> y envíe una prueba.</td></tr>
+        <tr><td>El enlace de restablecimiento está incompleto.</td><td>Se abrió la página sin un enlace válido.</td><td>Abra el enlace directamente desde el mensaje recibido.</td></tr>
+        <tr><td><strong>Gmail rechazó el usuario o la contraseña…</strong></td><td>Credenciales incorrectas o contraseña normal en vez de contraseña de aplicación.</td><td>Active la verificación en dos pasos y genere una contraseña de aplicación nueva.</td></tr>
+        <tr><td><strong>No se pudo conectar con el servidor SMTP…</strong></td><td>Servidor o puerto incorrectos, o no se pudo establecer conexión.</td><td>Compruebe servidor, puerto y datos del proveedor.</td></tr>
+        <tr><td>Falta el remitente o la contraseña en la prueba.</td><td>Faltan datos necesarios para autenticar el envío.</td><td>Complete remitente, usuario SMTP y contraseña de aplicación.</td></tr>
+        <tr><td>La prueba aparece enviada, pero no se encuentra.</td><td>Puede estar en correo no deseado o en otra bandeja.</td><td>Revise spam y confirme el destinatario en <strong>Últimos envíos</strong>.</td></tr>
+        <tr><td>La contraseña guardada no se muestra.</td><td>El panel no vuelve a mostrar la credencial después de guardarla.</td><td>Déjela vacía para conservarla o escriba una nueva para reemplazarla.</td></tr>
+        <tr><td>Una calificación no cuenta inmediatamente.</td><td>Está activada la confirmación por correo.</td><td>La persona debe abrir el enlace antes de que venza a las 48 horas.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="capitulo" id="capitulo-12">
+    <h2 class="azul">12. Preguntas frecuentes</h2>
+    <h3>12.1. Acceso y cuentas</h3>
+    <ol>
+      <li><strong>¿Puedo registrarme desde la pantalla de acceso?</strong> No. Una cuenta Administrador debe crearla desde <strong>Usuarios</strong>.</li>
+      <li><strong>¿Cuánto tiempo sirve una invitación?</strong> El enlace para crear la contraseña vence en 72 horas.</li>
+      <li><strong>¿Puedo reenviar una invitación vencida desde el panel?</strong> En la pantalla revisada no se encontró un control visible para hacerlo.</li>
+      <li><strong>¿Cuánto tiempo sirve el enlace de recuperación?</strong> Una hora y un solo uso.</li>
+      <li><strong>¿Puedo cambiar el correo de cualquier cuenta?</strong> Solo el de cuentas más nuevas que la propia. Cada persona también puede cambiar su correo en <strong>Mi cuenta</strong>.</li>
+      <li><strong>¿Puedo cambiar mi rol desde la lista?</strong> No, el panel no permite cambiar el rol de la cuenta propia desde <strong>Usuarios</strong>.</li>
+      <li><strong>¿Puedo eliminar mi propia cuenta?</strong> Sí, desde <strong>Borrar mi cuenta</strong>, si queda otro administrador activo.</li>
+      <li><strong>¿Se puede recuperar una cuenta borrada?</strong> No desde el panel. La baja conserva el historial de cambios.</li>
+      <li><strong>¿Cuál es la longitud mínima de mi nueva contraseña?</strong> Al cambiarla en <strong>Mi cuenta</strong>, mínimo 8 caracteres.</li>
+    </ol>
+    <h3>12.2. Configuración de correo</h3>
+    <ol start="10">
+      <li><strong>¿Debo escribir mi contraseña normal de Gmail?</strong> No. Use una contraseña de aplicación.</li>
+      <li><strong>¿Por qué no veo la contraseña guardada?</strong> El panel no vuelve a mostrarla. Escriba una nueva solo si desea reemplazarla.</li>
+      <li><strong>¿Puedo probar los datos antes de guardarlos?</strong> Sí. <strong>Enviar prueba</strong> usa los valores actuales del formulario.</li>
+      <li><strong>¿A quién llega la prueba si dejo vacío el destinatario?</strong> Al correo de su cuenta.</li>
+      <li><strong>¿Dónde veo si un envío falló?</strong> En <strong>Últimos envíos</strong>; la pantalla muestra hasta 40 registros recientes.</li>
+      <li><strong>¿Puedo usar un servidor distinto de Gmail?</strong> Sí. Ingrese servidor, puerto y usuario SMTP del proveedor.</li>
+      <li><strong>¿Quién recibe los avisos de sugerencias?</strong> Las direcciones configuradas en <strong>Correos del equipo</strong>.</li>
+      <li><strong>¿Qué pasa si desactivo la confirmación de calificaciones?</strong> Los votos cuentan sin abrir un enlace de confirmación.</li>
+      <li><strong>¿Por qué cuentan inmediatamente aunque la confirmación esté activada?</strong> Sin correo saliente activo, las calificaciones cuentan de inmediato.</li>
+    </ol>
+    <h3>12.3. Alcance</h3>
+    <ol start="19"><li><strong>¿Este manual explica la edición de lugares y páginas?</strong> No en detalle. Esas funciones se comparten con el Editor y se explican en el manual del editor.</li></ol>
+  </section>
+
+  <section class="capitulo" id="capitulo-13">
+    <h2 class="verde">13. Glosario</h2>
+    <table>
+      <thead><tr><th>Término</th><th>Significado</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Administrador</strong></td><td>Rol que puede administrar cuentas, asignar roles y configurar el correo.</td></tr>
+        <tr><td><strong>Editor</strong></td><td>Rol que gestiona contenido compartido, pero no cuentas ajenas ni la configuración de correo.</td></tr>
+        <tr><td><strong>SMTP</strong></td><td>Protocolo que usa el sitio para enviar correos mediante un proveedor.</td></tr>
+        <tr><td><strong>Servidor SMTP</strong></td><td>Servicio del proveedor que procesa el envío de correos.</td></tr>
+        <tr><td><strong>Puerto</strong></td><td>Número de conexión que usa el panel para comunicarse con el servidor SMTP.</td></tr>
+        <tr><td><strong>SSL</strong></td><td>Tipo de conexión segura disponible en la opción de puerto 465.</td></tr>
+        <tr><td><strong>STARTTLS</strong></td><td>Tipo de conexión segura disponible en la opción de puerto 587.</td></tr>
+        <tr><td><strong>Contraseña de aplicación</strong></td><td>Credencial generada por Gmail para que el sitio envíe correos.</td></tr>
+        <tr><td><strong>Correo saliente</strong></td><td>Mensaje enviado por el sistema, como una invitación o un enlace de recuperación.</td></tr>
+        <tr><td><strong>Últimos envíos</strong></td><td>Registro de intentos recientes de envío de correos.</td></tr>
+        <tr><td><strong>Enlace de un solo uso</strong></td><td>Enlace que deja de servir después de utilizarse una vez.</td></tr>
+        <tr><td><strong>Cuenta activa</strong></td><td>Cuenta habilitada para iniciar sesión.</td></tr>
+        <tr><td><strong>Cuenta desactivada</strong></td><td>Cuenta que no puede iniciar sesión, pero no se ha eliminado.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="capitulo" id="capitulo-14">
+    <h2 class="coral">14. Atajos y consejos de productividad</h2>
+    <h3>14.1. Atajos de teclado</h3>
+    <table>
+      <thead><tr><th>Tecla</th><th>Acción</th><th>Cuándo funciona</th></tr></thead>
+      <tbody>
+        <tr><td><kbd>Mayús + V</kbd></td><td>Abre el sitio público.</td><td>Desde cualquier página del panel, excepto mientras escribe en un campo.</td></tr>
+        <tr><td><kbd>↓</kbd> / <kbd>↑</kbd></td><td>Recorre las coincidencias.</td><td>Cuando el buscador muestra resultados.</td></tr>
+        <tr><td><kbd>Enter</kbd></td><td>Abre la coincidencia seleccionada.</td><td>Cuando una coincidencia está seleccionada.</td></tr>
+        <tr><td><kbd>Esc</kbd></td><td>Cierra las coincidencias.</td><td>Cuando la lista de resultados está abierta.</td></tr>
+      </tbody>
+    </table>
+    <h3>14.2. Consejos</h3>
+    <ul>
+      <li>Escriba al menos dos caracteres en <strong>Busca una ficha, usuario…</strong> para ver coincidencias.</li>
+      <li>Antes de invitar a alguien, configure <strong>Correo</strong> y compruebe el envío con <strong>Enviar prueba</strong>.</li>
+      <li>Revise <strong>Últimos envíos</strong> si una invitación o recuperación no llega.</li>
+      <li>Confirme el rol antes de crear una cuenta. Asigne <strong>Administrador</strong> solo cuando la persona necesite esas funciones.</li>
+      <li>Después de cambiar el correo de otra cuenta, avise a su titular que las sesiones se cerraron y debe iniciar sesión nuevamente.</li>
+    </ul>
+  </section>
+
+  <section class="capitulo">
+    <h2 class="morado">Revisión de calidad</h2>
+    <ul>
+      <li>☑ Los módulos exclusivos identificados —<strong>Usuarios</strong>, <strong>Mi cuenta</strong> y <strong>Correo</strong>— están documentados.</li>
+      <li>☑ Se describen los campos y acciones visibles en las pantallas revisadas.</li>
+      <li>☑ Los roles Administrador y Editor están comparados.</li>
+      <li>☑ Se explican los mensajes y problemas conocidos del acceso, cuentas y correo.</li>
+      <li>☑ Los procedimientos y términos mantienen una terminología consistente.</li>
+      <li>☑ Las capturas son de escritorio y móvil; se difuminaron datos identificables.</li>
+    </ul>
+    <p><strong>Pendientes:</strong> confirmar el autor/equipo responsable y si existe una acción visible para reenviar invitaciones vencidas. La pantalla de <strong>Usuarios</strong> revisada no muestra ese control.</p>
+  </section>
+
+  <p class="pie">Turismo Gramalote · Manual de administración · 18 de diciembre de 2026</p>
+</main>
 </body>
 </html>
