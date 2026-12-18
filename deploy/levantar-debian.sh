@@ -298,6 +298,13 @@ else
     warn "El snapshot no trae media/: las fichas se verán sin fotos"
   fi
 
+  if [ -f "$SNAP/inicio/aplicar.sql" ]; then
+    log "Verificando y copiando las imágenes de Inicio"
+    (cd "$SNAP/inicio/media" && sha256sum -c ../SHA256SUMS)
+    cp -a "$SNAP/inicio/media/." "$MEDIA_DIR/"
+    (cd "$MEDIA_DIR" && sha256sum -c "$SNAP/inicio/SHA256SUMS")
+  fi
+
   if compgen -G "$SNAP/tiles/*.pmtiles" >/dev/null; then
     cp -a "$SNAP"/tiles/*.pmtiles "$TILES_DIR"/
     log "Mapa PMTiles en $TILES_DIR"
@@ -401,6 +408,13 @@ log "Levantando web + api"
 log "Migraciones"
 "${COMPOSE[@]}" exec -T api node scripts/migrate.js \
   || warn "no se pudieron aplicar las migraciones"
+
+if [ "$SIN_FOTOS" != 1 ] && [ -f "$SNAP/inicio/aplicar.sql" ]; then
+  log "Registrando las fotos de Inicio sin reemplazar ediciones locales"
+  checksum_inicio="$(sha256sum "$SNAP/inicio/aplicar.sql" | cut -d' ' -f1)"
+  mysql_root "$MYSQL_DATABASE" --init-command="SET @checksum_inicio='$checksum_inicio'" \
+    < "$SNAP/inicio/aplicar.sql"
+fi
 
 # Los usuarios vienen del volcado de la EC2 con sus propias contraseñas: no se
 # tocan. Solo se siembra la cuenta si la tabla quedó vacía (o con --rotar-admin).

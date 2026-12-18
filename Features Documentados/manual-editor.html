@@ -2,11 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Manual de Usuario · Editor: ¿qué es editable?</title>
 <link rel="stylesheet" href="_estilo-manuales.css" />
 </head>
 <body>
-<div class="hoja">
+<main class="hoja guia">
 
   <header class="portada">
     <span class="sello">Turismo Gramalote</span>
@@ -37,11 +38,11 @@
       <tr><th>Se edita en</th><th>Contenido</th></tr>
       <tr><td>Lugares → Establecimientos</td><td>Fichas de comer, dormir y comprar</td></tr>
       <tr><td>Lugares → Experiencias</td><td>Fichas de Qué hacer y naturaleza</td></tr>
-      <tr><td>Lugares → Patrimonio</td><td>Bienes con ficha en preparación; ya aparecen en el mapa</td></tr>
-      <tr><td>Lugares → Extras</td><td>Puntos del mapa sin ficha; en el mapa son una categoría más</td></tr>
+      <tr><td>Lugares → Patrimonio</td><td>Bienes históricos con ficha pública e imágenes</td></tr>
+      <tr><td>Lugares → Extras</td><td>Servicios con tarjeta en el mapa e imagen de portada</td></tr>
       <tr><td>Lugares → Sugerencias</td><td>Lo que envía la comunidad (no se publica solo)</td></tr>
       <tr><td>Páginas</td><td>Textos, fotos, enlaces y orden de las páginas públicas</td></tr>
-      <tr><td>Mi cuenta</td><td>Tu propio correo y tu contraseña</td></tr>
+      <tr><td>Mi cuenta</td><td>Tu nombre, correo y contraseña</td></tr>
     </table>
   </section>
 
@@ -49,6 +50,10 @@
     <h2 class="verde">2. Página por página</h2>
 
     <h3>Inicio</h3>
+    <figure>
+      <img src="capturas-editor/inicio-panel.png" alt="En Páginas, abre Inicio y despliega Accede rápido para cambiar la foto de una sección." />
+      <figcaption>En Páginas, abre Inicio y despliega Accede rápido para cambiar la foto de una sección.</figcaption>
+    </figure>
     <table>
       <tr><th>Bloque</th><th>¿Editable?</th><th>Dónde</th></tr>
       <tr><td>Encabezado (foto, antetítulo, título y botón «Explorar lugares»)</td><td>No: es diseño</td><td>—</td></tr>
@@ -91,6 +96,21 @@
   <section class="salto">
     <h2 class="morado">3. Tipo de lugar por tipo de lugar</h2>
 
+    <h3>Cómo revisar y publicar una ficha</h3>
+    <ol class="pasos">
+      <li>En <strong>Lugares</strong>, elige el tipo de ficha. Busca el nombre y revisa las pestañas <strong>Publicadas</strong> y <strong>No publicadas</strong> antes de crear una nueva.</li>
+      <li>Abre la fila. En <strong>Información</strong> revisa el resumen, la ubicación y los datos de contacto. Guarda los cambios.</li>
+      <li>En <strong>Imágenes</strong>, revisa la portada y la galería. Abre <strong>Publicación</strong> y comprueba el estado de la ficha.</li>
+      <li>Cuando esté publicada, usa <strong>Ver ficha</strong> y comprueba la foto, la dirección y los enlaces desde el sitio público.</li>
+    </ol>
+    <figure>
+      <img src="capturas-editor/lugares.png" alt="En Establecimientos puedes buscar por nombre, filtrar por categoría o crear una ficha." />
+      <figcaption>En Establecimientos puedes buscar por nombre, filtrar por categoría o crear una ficha.</figcaption>
+    </figure>
+    <figure>
+      <img src="capturas-editor/ficha.png" alt="La ficha de Bambú muestra el estado de publicación, las pestañas de edición y el acceso a la vista pública." />
+      <figcaption>La ficha de Bambú muestra el estado de publicación, las pestañas de edición y el acceso a la vista pública.</figcaption>
+    </figure>
     <h3>Establecimiento (comer, dormir, comprar)</h3>
     <table>
       <tr><th>Grupo</th><th>Campos editables</th></tr>
@@ -99,7 +119,7 @@
       <tr><td>Ubicación</td><td>Dirección, detalle de ubicación, enlace de Google Maps, latitud y longitud</td></tr>
       <tr><td>Contacto</td><td>Teléfono, segundo teléfono, WhatsApp, correo, sitio web</td></tr>
       <tr><td>Visita</td><td>Horario por día y excepciones, texto de horario, precios, check-in</td></tr>
-      <tr><td>Servicios</td><td>Servicios, formas de pago, platos o productos con foto y precio</td></tr>
+      <tr><td>Servicios</td><td>Servicios, formas de pago y platos. En Dónde comprar, los productos solo muestran fotos y se pueden ordenar.</td></tr>
       <tr><td>Redes y relaciones</td><td>Facebook, Instagram, TikTok, YouTube, X y las fichas relacionadas</td></tr>
       <tr><td>Fotos</td><td>Portada, encabezado, logo y galería; texto alternativo y crédito</td></tr>
     </table>
@@ -115,19 +135,21 @@
       <tr><td>Fotos</td><td>Portada, encabezado y galería con texto alternativo</td></tr>
     </table>
 
-    <h3>Extra (sin ficha)</h3>
-    <ul>
-      <li>Nombre, categoría, zona o referencia, icono del mapa, latitud, longitud y enlace de Google Maps.</li>
-      <li>No tiene página pública: todo se muestra en la tarjeta del mapa.</li>
-      <li>No admite fotos, calificaciones, horarios ni precios.</li>
-    </ul>
+    <h3>Patrimonio y Extras</h3>
+    <p>En <strong>Patrimonio</strong>, abre el bien y revisa su descripción, zona, ubicación e imágenes. Comprueba la ficha en <strong>Su historia → Patrimonio</strong>. Si falta el marcador, verifica que tenga zona y coordenadas.</p>
+    <p>En <strong>Extras</strong>, abre el servicio y revisa los datos, la imagen y el estado de publicación. Busca el nombre en el sitio para comprobar la tarjeta del mapa y el enlace <strong>Cómo llegar</strong>.</p>
+    <figure>
+      <img src="capturas-editor/patrimonio-movil.png" alt="En el celular, usa Tipo de lugar para pasar a Patrimonio y filtra por estado de publicación." />
+      <figcaption>En el celular, usa Tipo de lugar para pasar a Patrimonio y filtra por estado de publicación.</figcaption>
+    </figure>
 
     <h3>Sugerencia (no es un lugar)</h3>
     <p>Es el mensaje de una persona: nombre del negocio, tipo, dirección, teléfono, redes, si es el dueño, quién la envía y el motivo. Se puede cambiar su estado, dejar una nota interna y borrarla. Para publicarla hay que crear la ficha a mano.</p>
   </section>
 
   <section>
-    <h2 class="coral">4. Fotos: lo que conviene saber</h2>
+    <h2 class="coral">4. Fotos y encuadre</h2>
+    <p>Para cambiar la foto de <strong>Su historia</strong>, entra en <strong>Páginas → Inicio → Accede rápido</strong>. Selecciona la imagen de la tarjeta, elige la nueva foto y revisa el encuadre. Pulsa <strong>Guardar cambios</strong> y comprueba el resultado en <strong>Ver página</strong>. El enlace de la tarjeta se mantiene.</p>
     <ul>
       <li><strong>Portada:</strong> la que sale en tarjetas y listados. Es obligatoria (con texto alternativo) para publicar.</li>
       <li><strong>Encabezado:</strong> la foto ancha de la ficha. Puede haber varias y la ficha las rota.</li>
@@ -153,7 +175,7 @@
     </table>
   </section>
 
-  <p class="pie">Turismo Gramalote · Manual del editor · Noviembre de 2026</p>
-</div>
+  <p class="pie">Turismo Gramalote · Manual del editor · 18 de diciembre de 2026</p>
+</main>
 </body>
 </html>

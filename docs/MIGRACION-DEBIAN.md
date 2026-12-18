@@ -12,9 +12,29 @@ AWS, sin perfil IAM y sin llave SSH.
 > los montajes cuando SELinux está en enforcing. Los pasos manuales de este
 > documento son los de Debian/Ubuntu (`apt`).
 
-> Resumen en una línea: el **código** ya está en Git; lo que falta son la **base
-> de datos**, las **fotos subidas** y el **mapa**. Para eso está
-> `deploy/migracion-exportar.ps1`.
+## Restauración desde el repositorio
+
+Ejecuta `sudo bash deploy/levantar-debian.sh` desde la raíz del proyecto.
+La copia de `migracion/2026-11-20-2113/` incluye MySQL, 617 archivos de medios
+y el mapa. No hace falta conectarse a AWS ni ejecutar el exportador. La primera
+compilación puede necesitar internet para descargar paquetes e imágenes base.
+
+El [complemento de Inicio](../migracion/2026-11-20-2113/inicio/) del 18 de
+diciembre añade la foto de «Su historia» y sus dos variantes. El script verifica
+sus hashes antes y después de copiarlas. Tras las migraciones registra la imagen
+y los encuadres de tres fotos de experiencias que ya están en el frontend.
+Si Inicio ya tiene cambios guardados, conserva esa configuración y omite el
+registro del complemento. La marca en `schema_migrations` evita repetirlo si
+después se restablece la página. Con `--sin-fotos` se omiten tanto la copia
+como el registro.
+
+El volcado original y su hash siguen intactos. Esta actualización de imágenes
+no sincroniza los demás cambios de producción posteriores al 20 de noviembre.
+Se conserva la imagen de Pueblo Viejo que aún referencia el volcado. En una
+restauración limpia quedan 620 archivos de medios, incluidas variantes, y
+256 registros en `media`. Los conteos originales corresponden al momento
+anterior al complemento. Para verificar el resultado, abre **Inicio → Accede
+rápido → Su historia** y revisa las tres tarjetas de experiencias.
 
 ---
 
@@ -23,15 +43,14 @@ AWS, sin perfil IAM y sin llave SSH.
 | Cosa | En la EC2 | ¿Está en Git? |
 |---|---|---|
 | Código (frontend, backend, deploy) | `/opt/gramalote` (repo clonado por SSM) | **Sí** — es el repositorio |
-| Base de datos `gramalote` | contenedor `gramalote-db`, volumen Docker | **No** — hay que exportarla |
-| Fotos y variantes subidas | `/opt/gramalote/media` (59 MB, 561 archivos) | **No** — hay que exportarlas |
-| Mapa PMTiles | `/opt/gramalote/tiles/*.pmtiles` (50 MB) | **No** (*.pmtiles está en `.gitignore`) |
+| Base de datos `gramalote` | contenedor `gramalote-db`, volumen Docker | Sí, en el volcado de noviembre |
+| Fotos y variantes subidas | `/opt/gramalote/media` | Sí, en la copia y su complemento |
+| Mapa PMTiles | `/opt/gramalote/tiles/*.pmtiles` (50 MB) | Sí, en `tiles/` dentro de la copia |
 | Secretos y configuración | `/opt/gramalote/.env` (root, `600`) | **No, nunca** |
 | Respaldos viejos | `/opt/gramalote/backups` | No (son históricos) |
 | Imágenes Docker | Amazon ECR | No (se reconstruyen con los `Dockerfile`) |
 
-Todo lo marcado como "hay que exportar" se resuelve con el script de la sección 3
-y queda en `migracion/<fecha>/`.
+La sección 3 solo se necesita para crear una nueva copia completa.
 
 ---
 
@@ -41,7 +60,7 @@ y queda en `migracion/<fecha>/`.
 |---|---|---|
 | Tamaño máximo por archivo | **100 MiB** (bloqueante) | No: el archivo más grande son 50 MB de teselas |
 | Aviso por archivo | 50 MiB | Solo el `.pmtiles` |
-| Tamaño recomendado del repo | < 1 GB | No: hoy son 6 MB; con el snapshot quedaría en ~120 MB |
+| Tamaño recomendado del repo | < 1 GB | La copia de noviembre ocupa unos 123 MB |
 | Tamaño de push | > 2 GB se rechaza | No |
 
 Con los tamaños reales de hoy **todo cabe en GitHub sin Git LFS**. Si algún día
@@ -54,7 +73,7 @@ teléfono, calificaciones y comentarios. No es material para un repo público.
 
 ---
 
-## 3. Exportar: `deploy/migracion-exportar.ps1`
+## 3. Exportación opcional con `deploy/migracion-exportar.ps1`
 
 Se ejecuta **en tu PC**, mientras aún tienes la llave SSH. Requiere PowerShell,
 `git` y el cliente OpenSSH de Windows (`ssh`/`scp`, ya vienen con Windows 10+).
@@ -64,7 +83,7 @@ Antes de lanzarlo, el *security group* de la instancia debe permitir el puerto
 red).
 
 La descarga completa tarda unos 10 minutos: `scp` va archivo por archivo y son
-561 fotos pequeñas. Puedes dejarlo corriendo; al final imprime el resumen y
+cientos de archivos. Puedes dejarlo corriendo; al final imprime el resumen y
 deja el snapshot listo para `git push`.
 
 ```powershell

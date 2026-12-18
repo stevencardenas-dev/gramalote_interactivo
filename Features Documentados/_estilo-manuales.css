@@ -171,3 +171,27 @@ code, kbd {
 section { break-inside: avoid; }
 table, .caja { break-inside: avoid; }
 .salto { break-before: page; }
+
+.guia section { break-inside: auto; }
+.guia figure { margin: 14px 0 20px; break-inside: avoid; }
+.guia figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+}
+.guia figure img[src$="-movil.png"] { max-width: 255px; margin-inline: auto; }
+.guia figcaption { margin-top: 5px; color: var(--suave); font-size: 9.5pt; }
+h2, h3 { break-after: avoid; }
+@media print {
+  html, body { print-color-adjust: exact; }
+  .hoja { padding: 0; }
+  .hoja figure img[src$="-movil.png"] { max-width: 245px; }
+  p, li { orphans: 2; widows: 2; }
+  .pie { break-before: avoid; }
+}
+@media screen and (max-width: 600px) {
+  .hoja { padding: 16px; overflow-wrap: anywhere; }
+  th, td { padding: 6px; font-size: 9pt; }
+}

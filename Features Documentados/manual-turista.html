@@ -2,11 +2,12 @@
 <html lang="es">
 <head>
 <meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Manual de Usuario · Turista</title>
 <link rel="stylesheet" href="_estilo-manuales.css" />
 </head>
 <body>
-<div class="hoja">
+<main class="hoja guia">
 
   <header class="portada">
     <span class="sello">Turismo Gramalote</span>
@@ -22,8 +23,8 @@
       <tr><td>Inicio</td><td>Portada con el carrusel de eventos y los accesos rápidos a cada sección.</td></tr>
       <tr><td>Dónde ir</td><td>Comer, dormir y comprar, con precios, horarios y fotos.</td></tr>
       <tr><td>Qué hacer</td><td>Experiencias, patrimonio, cascadas y recorridos.</td></tr>
-      <tr><td>Mapa</td><td>Todos los lugares ubicados, con filtros y lista.</td></tr>
-      <tr><td>Historia y Curiosidades</td><td>Cómo era Gramalote, el terremoto de 1998 y los datos del municipio nuevo.</td></tr>
+      <tr><td>Mapa</td><td>Lugares con ubicación registrada, con filtros y lista.</td></tr>
+      <tr><td>Historia y Curiosidades</td><td>Cómo era Gramalote, la historia del antiguo casco urbano y los datos del municipio nuevo.</td></tr>
       <tr><td>Información práctica</td><td>Transporte, salud, teléfonos y servicios.</td></tr>
       <tr><td>Sugerir</td><td>Formulario para recomendar un negocio que falte.</td></tr>
       <tr><td>Ayuda por WhatsApp</td><td>Botón flotante en todas las páginas para resolver dudas o avisar un inconveniente.</td></tr>
@@ -40,7 +41,7 @@
     <h3>Filtros</h3>
     <ul>
       <li><strong>Categoría:</strong> comer, dormir, comprar, experiencias, <strong>Patrimonio</strong> y <strong>Extras</strong>. Extras y Patrimonio son categorías completas, sin submenús.</li>
-      <li><strong>Abierto, tipo o calificación:</strong> al usar cualquiera de estos filtros, Extras y Patrimonio se ocultan porque todavía no tienen ficha, horario ni calificación.</li>
+      <li><strong>Abierto, tipo o calificación:</strong> al usar cualquiera de estos filtros, Extras y Patrimonio se ocultan porque esos filtros se aplican a otros tipos de lugares.</li>
       <li><strong>Calificación:</strong> 4 estrellas o más, 4,5 o más.</li>
       <li><strong>Tipo:</strong> restaurante, cafetería, glamping, hostal…</li>
       <li><strong>Abierto ahora:</strong> solo los lugares con horario que en este momento están abiertos.</li>
@@ -48,7 +49,7 @@
     </ul>
     <div class="caja tip">
       <strong>Extras y Patrimonio</strong>
-      <p>Son puntos que todavía no tienen ficha. <strong>Extras</strong> reúne servicios como la alcaldía, el banco, el centro de salud o el estadio; <strong>Patrimonio</strong> reúne templos, plazas, puentes, monumentos y bienes históricos. Al tocar uno se abre una tarjeta con su categoría, su zona y el botón <strong>Cómo llegar</strong>. No tienen calificación ni horario: por eso desaparecen al filtrar por abierto, tipo o calificación.</p>
+      <p>En <strong>Patrimonio</strong>, pulsa <strong>Ver ficha</strong> para conocer la historia del lugar. En <strong>Extras</strong>, consulta la tarjeta del servicio y pulsa <strong>Cómo llegar</strong> para abrir la ruta en Google Maps.</p>
     </div>
     <h3>La lista</h3>
     <p>El botón <strong>Ver lista</strong> cambia el mapa por el listado completo de lo que está filtrado, con foto, nombre, categoría y calificación. Al tocar un lugar, el mapa se centra en su pin y abre la tarjeta. <strong>Ver mapa</strong> vuelve al mapa.</p>
@@ -64,12 +65,16 @@
 
   <section>
     <h2 class="coral">3. Calificar un lugar</h2>
+    <figure>
+      <img src="capturas-turista/comer-movil.png" alt="En Dónde comer, toca Ver ficha para consultar los detalles del restaurante antes de calificarlo." />
+      <figcaption>En Dónde comer, toca Ver ficha para consultar los detalles del restaurante antes de calificarlo.</figcaption>
+    </figure>
     <p>Las fichas de establecimientos y experiencias tienen estrellas. Tu voto ayuda a otros visitantes a elegir.</p>
     <ol class="pasos">
       <li>Elige de 1 a 5 estrellas.</li>
-      <li>Si quieres, escribe un comentario corto y tu correo.</li>
+      <li>Escribe un correo válido. El comentario es opcional.</li>
       <li>Pulsa <strong>Enviar calificación</strong>.</li>
-      <li>Si el sitio tiene el correo activado, llegará un enlace de confirmación; el voto cuenta cuando lo abras (vence en 48 horas). Revisa también la carpeta de spam.</li>
+      <li>Si se solicita confirmación, abre el enlace que recibas por correo antes de que pasen 48 horas. Revisa también la carpeta de spam.</li>
     </ol>
     <div class="caja">
       <strong>Qué se publica</strong>
@@ -91,20 +96,28 @@
       <tr><td>Tu nombre y correo</td><td>Opcionales; sirven para responderte</td></tr>
       <tr><td>Motivo</td><td>Por qué vale la pena incluirlo</td></tr>
     </table>
-    <p>La sugerencia llega al equipo del sitio, que la revisa y decide si se convierte en ficha. No se publica automáticamente.</p>
+    <p>Si aparece <strong>Confirma tu correo para enviarla</strong>, abre el enlace recibido. El equipo podrá revisar tu sugerencia cuando la confirmes. Enviar una propuesta no la publica automáticamente.</p>
+    <figure>
+      <img src="capturas-turista/sugerir.png" alt="Elige el tipo de lugar y completa los campos marcados con asterisco." />
+      <figcaption>Elige el tipo de lugar y completa los campos marcados con asterisco.</figcaption>
+    </figure>
   </section>
 
   <section>
     <h2 class="azul">5. Buscar</h2>
-    <p>El buscador de la barra superior recorre fichas, experiencias, curiosidades y páginas. Muestra el tipo de resultado y lleva directo a la página; si no hay coincidencias, propone revisar la ortografía o usar el mapa.</p>
+    <p>Escribe una palabra en <strong>Buscar en el sitio</strong>. Los resultados incluyen establecimientos, experiencias, patrimonio, extras y secciones del sitio. Al abrir un resultado de Patrimonio verás su ficha. Si es un extra, se abrirá el mapa con ese punto seleccionado.</p>
+    <figure>
+      <img src="capturas-turista/buscar.png" alt="La búsqueda de «iglesia» también encuentra coincidencias en la descripción de un bien patrimonial." />
+      <figcaption>La búsqueda de «iglesia» también encuentra coincidencias en la descripción de un bien patrimonial.</figcaption>
+    </figure>
   </section>
 
   <section>
     <h2 class="verde">6. Usar el sitio sin conexión</h2>
     <p>Gramalote tiene zonas rurales con poca señal. El sitio puede guardarse en el teléfono para consultarlo después sin datos.</p>
     <ol class="pasos">
-      <li>Entra con buena conexión y espera a que cargue la página.</li>
-      <li>Pulsa <strong>Descargar para usar sin conexión</strong> cuando aparezca la invitación.</li>
+      <li>Con buena conexión, abre <strong>Información práctica</strong> y busca <strong>Lleva Gramalote sin conexión</strong>.</li>
+      <li>Pulsa <strong>Descargar para usar sin conexión</strong>. Si ya tienes una copia, pulsa <strong>Actualizar descarga</strong>.</li>
       <li>Espera a que termine (son varios cientos de archivos, incluidas las fotos). No cierres la pestaña durante la descarga.</li>
       <li>Sin señal, abre el sitio normalmente: verás las páginas, fichas y fotos guardadas.</li>
     </ol>
@@ -128,15 +141,15 @@
     <h2 class="morado">8. Preguntas frecuentes</h2>
     <table>
       <tr><th>Pregunta</th><th>Respuesta</th></tr>
-      <tr><td>¿Por qué un lugar no tiene ficha?</td><td>Es un extra: solo se ubica en el mapa y su información está en la tarjeta.</td></tr>
+      <tr><td>¿Por qué un lugar no tiene ficha?</td><td>Los extras muestran su información en la tarjeta del mapa.</td></tr>
       <tr><td>¿Por qué mi calificación no aparece?</td><td>Falta confirmar el enlace del correo, o pasaron más de 48 horas.</td></tr>
       <tr><td>¿Puedo calificar dos veces?</td><td>No: cada persona tiene un voto por lugar.</td></tr>
       <tr><td>¿Los precios se actualizan solos?</td><td>No. Los carga el equipo del sitio; si cambian, avísalo por el formulario de sugerencias.</td></tr>
-      <tr><td>¿El mapa funciona sin internet?</td><td>Los pines y las tarjetas sí, si descargaste el sitio. Las teselas del mapa necesitan conexión.</td></tr>
+      <tr><td>¿El mapa funciona sin internet?</td><td>La descarga previa incluye el mapa. Comprueba que haya terminado antes de salir. Para abrir rutas externas en Google Maps puedes necesitar conexión.</td></tr>
     </table>
   </section>
 
-  <p class="pie">Turismo Gramalote · Manual del turista · Noviembre de 2026</p>
-</div>
+  <p class="pie">Turismo Gramalote · Manual del turista · 18 de diciembre de 2026</p>
+</main>
 </body>
 </html>
